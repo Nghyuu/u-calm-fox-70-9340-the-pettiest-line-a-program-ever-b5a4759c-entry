@@ -1,9 +1,8 @@
+// The Pettiest Line a Program Ever Delivered — entry 2
+// Writes one petty line to $MAKEFUN_OUTPUT_DIR/entry.txt (no trailing newline).
+// The line: a notification badge that refuses to clear, no matter what you do.
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const here = dirname(fileURLToPath(import.meta.url));
-void here;
+import { join } from "node:path";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
@@ -11,13 +10,15 @@ if (!outDir) {
 }
 
 const line =
-  "My password was wrong until I reset it to the exact same password, which it then accepted.";
+  "My inbox has shown '1 new message' for three years — I opened it, read it, deleted it, and the badge is still there.";
 
 mkdirSync(outDir, { recursive: true });
-const target = join(outDir, "entry.txt");
-writeFileSync(target, line, "utf8");
+const entryPath = join(outDir, "entry.txt");
+writeFileSync(entryPath, line, "utf8");
+
+// Make the output file world-readable; never touch the output directory itself.
 try {
-  chmodSync(target, 0o644);
+  chmodSync(entryPath, 0o644);
 } catch {
-  // best effort; the file was already written
+  // Best effort only — the file is already written.
 }
